@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Interaksi Manusia Komputer</title>
+<meta name="claude:search" content="Panduan mata kuliah Interaksi Manusia Komputer (INF305) untuk mahasiswa: jadwal 14 minggu, tenggat tugas, bobot penilaian, dan pustaka. Halaman berwarna kuning dan biru dengan ilustrasi pintu yang bisa dicoba. Course guide, syllabus, HCI.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#111830);--ink:light-dark(#14203f,#eef1fb);--soft:light-dark(#4b5672,#b3bcd6);
+  --line:light-dark(#d5daea,#33406a);--blue:light-dark(#1f45b0,#8fabff);--tint:light-dark(#e9eefc,#1c2749);
+  --due:light-dark(#c22a17,#ff9484);--wall:light-dark(#ffc931,#e8b221)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto;padding-inline:20px}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(2.5rem,6vw,4.1rem);font-weight:800;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:800;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:1.15rem;font-weight:800;line-height:1.3}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.lead{max-width:62ch;color:var(--soft);margin-top:12px}
+section{padding-block:clamp(48px,7vw,84px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#14203f;padding:10px;z-index:9}
+
+/* Bagian atas */
+.top{background:var(--wall);color:#14203f}
+.top :focus-visible{outline-color:#14203f}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;padding-block:10px}
+nav a{color:inherit;font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 56px}
+.words{padding-block:clamp(20px,4vw,56px) 48px;align-self:center}
+.words>p{font-size:1.2rem;max-width:44ch;margin-top:20px}
+.facts{display:flex;flex-wrap:wrap;gap:14px 32px;margin-top:32px}
+.facts dt{font-size:.9rem}.facts dd{font-weight:800}
+.scene{display:flex;flex-direction:column;justify-content:flex-end}
+.say{min-height:5.2em;font-weight:600;margin-bottom:12px;max-width:46ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+button{font:inherit;font-weight:600;line-height:1;color:#fff;background:#14203f;border:2px solid #14203f;border-radius:4px;min-height:46px;padding:4px 20px 0;cursor:pointer}
+button.alt{background:none;color:#14203f}
+button:active{transform:translateY(2px)}
+.frame{width:min(250px,66vw);height:360px;margin-inline:auto;border:14px solid #14203f;border-bottom:0;background:#fff7dc;perspective:900px;position:relative}
+.frame>p{position:absolute;right:14px;top:120px;width:96px;color:#14203f;font-weight:800;line-height:1.25;text-align:right}
+.door{position:absolute;inset:0;background:#1f45b0;transform-origin:left;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+.door::before{content:"";position:absolute;left:30px;right:78px;top:32px;height:118px;background:#a9c4ff;border:6px solid #17358a}
+.sign{position:absolute;right:12px;top:128px;background:#fff;color:#14203f;font-size:.82rem;font-weight:800;padding:5px 6px 1px}
+.handle{position:absolute;right:22px;top:168px;width:16px;height:112px;border-radius:8px;background:#e6e9f2;box-shadow:9px 9px 0 #17358a}
+.fixed .handle{right:12px;width:54px;height:92px;border-radius:2px;box-shadow:none}
+.fixed .sign{display:none}
+.open .door{transform:rotateY(62deg)}
+.stuck .door{animation:stuck .45s}
+@keyframes stuck{20%,60%{transform:rotateY(-3deg)}40%,80%{transform:rotateY(0)}}
+
+/* Peta tugas */
+.map{margin-top:36px;--lab:210px}
+.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;border-top:1px solid var(--line);min-height:46px}
+.row>span{font-weight:600;padding-top:3px}
+.wk{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));text-align:center;font-size:.9rem;font-weight:600}
+.wk b{color:var(--blue)}
+.track{position:relative;height:46px;background:linear-gradient(var(--tint),var(--tint)) calc(100%*7/15) 0/6.25% 100% no-repeat}
+.bar{position:absolute;top:16px;height:14px;background:var(--blue)}
+.dot{position:absolute;top:11px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--due);border:4px solid var(--bg)}
+.group{padding:22px 0 8px}
+.key{margin-top:14px;color:var(--soft);font-size:.95rem}
+.key i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--due);vertical-align:-1px}
+
+/* Jadwal */
+.weeks{margin-top:32px}
+.weeks li{display:grid;grid-template-columns:72px minmax(0,1.7fr) minmax(0,1fr);gap:4px 28px;padding-block:20px;border-top:1px solid var(--line)}
+.num{font-size:2rem;font-weight:800;line-height:1.1;color:var(--blue)}
+.weeks p{margin-top:4px}.weeks .c{color:var(--soft)}
+.do p{font-weight:600}.go{display:inline-flex;align-items:center;min-height:46px;padding:4px 18px 0;border-radius:4px;background:var(--blue);color:var(--bg);font-weight:600;text-decoration:none}.go:hover{text-decoration:underline;text-underline-offset:4px}.do .d{color:var(--due)}
+.weeks .exam{background:var(--tint);margin-inline:-20px;padding-inline:20px;border-top:0}
+
+/* Tugas */
+.work{background:var(--tint)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:36px}
+.two>div>h3{font-size:1.4rem}
+.two>div>p{color:var(--soft);margin-top:4px}
+.jobs li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:16px;padding-block:18px;border-top:2px solid var(--ink);margin-top:18px}
+.jobs strong{font-size:1.7rem;font-weight:800;line-height:1.1}
+.jobs p{margin-top:4px}.jobs .d{color:var(--due);font-weight:600}
+.two .uts{margin-top:32px;font-size:1.4rem}
+
+/* Penilaian */
+.goals{margin-top:32px}
+.goals li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 48px;padding-block:18px;border-top:1px solid var(--line);align-items:center}
+.goals .g{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.3rem}
+.goals .g i{height:26px;background:var(--blue)}
+.goals small{display:block;font-size:.92rem;color:var(--soft);font-weight:400}
+.scale{margin-top:52px}
+.grades{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));margin-top:20px;gap:4px}
+.grades li{background:var(--tint);padding:14px 10px 10px}
+.grades b{display:block;font-size:1.6rem;font-weight:800;line-height:1}
+.scale .pass{margin-top:18px;max-width:66ch}
+
+/* Pustaka */
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 56px;margin-top:28px}
+.books h3{margin-bottom:6px}
+.books li{padding-block:12px;border-top:1px solid var(--line)}
+.books cite{font-style:normal;font-weight:600}
+.tools{margin-top:36px}
+footer{background:#14203f;color:#fff;padding-block:32px}
+footer p+p{margin-top:6px;color:#c9d2ee}
+
+@media(max-width:800px){
+  .hero,.two,.books{grid-template-columns:minmax(0,1fr)}
+  .words{padding-bottom:12px}.say{min-height:0}
+  .frame{height:290px}.sign{top:96px}.handle{top:134px}.door::before{height:90px}.frame>p{top:80px}
+  .map .row{grid-template-columns:minmax(0,1fr);padding-top:8px}
+  .map .head{padding-top:0}.map .head>span{display:none}.wk{font-size:.82rem;align-items:end}.wk b{writing-mode:vertical-rl;transform:rotate(180deg);justify-self:center;line-height:1}
+  .track{height:34px}.bar{top:9px;height:12px}.dot{top:5px;width:20px;height:20px;margin-left:-10px;border-width:3px}
+  .weeks li{grid-template-columns:52px minmax(0,1fr);gap:4px 14px}.do{grid-column:2}
+  .num{font-size:1.6rem}.weeks .exam .num{font-size:1.3rem}
+  .goals li{grid-template-columns:minmax(0,1fr)}
+  .grades{grid-template-columns:minmax(0,1fr)}.grades li{display:flex;align-items:center;gap:16px;padding:10px 14px 6px}.grades b{width:2em}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.door{transition:none}.stuck .door{animation:none}}
+@media print{.scene,nav{display:none}.hero{display:block}section{padding-block:20px}li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#jadwal">Lewati ke jadwal</a>
+
+<header class="top">
+  <div class="in">
+    <nav aria-label="Bagian halaman">
+      <a href="#peta">Peta tugas</a><a href="#jadwal">Jadwal</a><a href="#tugas">Tugas</a><a href="#nilai">Penilaian</a><a href="#pustaka">Pustaka</a>
+    </nav>
+    <div class="hero">
+      <div class="words">
+        <h1>Interaksi Manusia Komputer</h1>
+        <p>Di mata kuliah ini Anda belajar mengenali antarmuka yang membingungkan, memahami orang yang memakainya, lalu merancang, membangun, dan menguji yang lebih baik.</p>
+        <dl class="facts">
+          <div><dt>Kode</dt><dd>INF305</dd></div>
+          <div><dt>Bobot</dt><dd>3 SKS</dd></div>
+          <div><dt>Semester</dt><dd>2</dd></div>
+          <div><dt>Dosen pengampu</dt><dd>Philipus Suryo Subandoro, S.Kom., M.Kom.</dd></div>
+        </dl>
+      </div>
+      <div class="scene">
+        <p class="say" id="say" aria-live="polite">Coba buka pintu ini. Lihat gagangnya dulu, baru tulisannya.</p>
+        <div class="acts">
+          <button id="pull" type="button">Tarik</button>
+          <button id="push" type="button">Dorong</button>
+          <button id="fix" type="button" class="alt" hidden>Perbaiki pintunya</button>
+        </div>
+        <div class="frame" id="frame" aria-hidden="true">
+          <p>Selamat datang di kelas</p>
+          <div class="door"><span class="sign">Dorong</span><span class="handle"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="peta"><div class="in">
+  <h2>Setiap tugas menjadi bahan tugas berikutnya</h2>
+  <p class="lead">Ada dua jalur yang berjalan bersamaan. Topik yang Anda pilih pada Tugas 2 dan Tugas Kelompok akan dipakai sampai proyek akhir, jadi pilihlah yang penggunanya mudah Anda temui.</p>
+  <div class="map" id="map"></div>
+  <p class="key"><i></i> Waktu mengumpulkan atau menunjukkan hasil. Angka di atas adalah minggu perkuliahan.</p>
+</div></section>
+
+<section id="jadwal" style="padding-top:0"><div class="in">
+  <h2>Jadwal per minggu</h2>
+  <p class="lead">Setiap pertemuan berlangsung 3 × 50 menit di kelas. Siapkan juga 3 × 60 menit untuk mengerjakan tugas dan 3 × 60 menit untuk belajar mandiri setiap minggu.</p>
+  <ol class="weeks" id="weeks"></ol>
+</div></section>
+
+<section id="tugas" class="work"><div class="in">
+  <h2>Yang Anda kerjakan</h2>
+  <div class="two">
+    <div><h3>Jalur individu</h3><p>Satu layanan digital, dari wawancara sampai antarmuka yang sudah diuji.</p><ol class="jobs" id="solo"></ol></div>
+    <div><h3>Jalur kelompok</h3><p>Satu produk digital, dikerjakan 3–4 orang dengan kelompok yang sama.</p><ol class="jobs" id="team"></ol>
+      <h3 class="uts">Ujian</h3><ol class="jobs" id="uts"></ol></div>
+  </div>
+</div></section>
+
+<section id="nilai"><div class="in">
+  <h2>Lebih dari separuh nilai berasal dari membangun dan menguji</h2>
+  <p class="lead">Nilai dihitung menurut empat capaian pembelajaran mata kuliah (CPMK). Setiap tugas menyumbang ke satu atau beberapa capaian.</p>
+  <ol class="goals" id="goals"></ol>
+  <div class="scale">
+    <h3>Rentang nilai huruf</h3>
+    <ol class="grades" id="grades"></ol>
+    <p class="pass" id="pass"></p>
+  </div>
+</div></section>
+
+<section id="pustaka" style="padding-top:0"><div class="in">
+  <h2>Pustaka dan perangkat</h2>
+  <div class="books">
+    <div><h3>Utama</h3><ul id="main"></ul></div>
+    <div><h3>Pendukung</h3><ul id="more"></ul></div>
+  </div>
+  <p class="tools"><strong>Perangkat:</strong> laptop dengan Figma, Visual Studio Code, dan Google Chrome.</p>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p>Program Studi S1 Informatika, Fakultas Teknik, Universitas Katolik Widya Mandala Surabaya</p>
+  <p id="draft"></p>
+</div></footer>
+
+<script>
+{
+/* ===== ISI PANDUAN: ubah teks dan angka di bagian ini ===== */
+
+// Kosongkan ("") setelah RPS disetujui.
+const catatanDraf = "Draf. Ketentuan UTS dan UAS masih dapat berubah.";
+
+const batasLulus = 55;
+// Rentang nilai kampus: angka adalah nilai terendah untuk huruf itu.
+const nilaiHuruf = [["A","mulai 80"],["A-","mulai 75"],["B+","mulai 71"],["B","mulai 67"],["B-","mulai 63"],["C+","mulai 59"],["C","mulai 55"],["D","mulai 45"],["E","di bawah 45"]];
+
+// Peta: [nama, mulai, selesai, [waktu mengumpulkan]]
+const peta = {
+  "Jalur individu": [["Tugas 1",1,2,[2]],["Tugas 2",4,6,[6]],["Tugas 3",6,7,[7]],["Proyek Individu",10,13,[13]]],
+  "Jalur kelompok": [["Tugas Kelompok A",2,4,[4]],["Tugas Kelompok B",7,9,[9]],["Proyek Kelompok",9,"UAS",[10,11,12,14,"UAS"]]]
+};
+
+// Jadwal: m = minggu, t = topik, i = materi, k = kegiatan di kelas, d = dikumpulkan, b = tugas baru, p = pustaka, s = berkas halaman sesi
+const jadwal = [
+ {m:1,s:"sesi-1.html",t:"Apa itu HCI, usability, dan user experience",i:"Definisi dan sejarah HCI, usability, user experience, dan user-centered design.",k:"Kontrak perkuliahan dan diskusi antarmuka sehari-hari.",b:"Tugas 1",p:"Rogers, Norman"},
+ {m:2,t:"Kemampuan dan keterbatasan manusia",i:"Persepsi, atensi, memori, mental model, Hukum Fitts, Hukum Hick, serta slip dan mistake.",k:"Demonstrasi singkat atensi dan memori, lalu membentuk kelompok.",d:"Tugas 1",b:"Tugas Kelompok Bagian A",p:"Rogers, Norman, Shneiderman"},
+ {m:3,t:"Prinsip desain antarmuka",i:"Affordance, signifier, mapping, feedback, constraint, golden rules Shneiderman, 10 heuristik Nielsen, dan prinsip Gestalt.",k:"Menilai satu antarmuka bersama-sama.",p:"Norman, Shneiderman, Nielsen"},
+ {m:4,t:"Mengumpulkan data pengguna",i:"Pemangku kepentingan, wawancara, observasi, kuesioner, pertanyaan yang netral, dan etika riset.",k:"Berlatih wawancara berpasangan.",d:"Tugas Kelompok Bagian A",b:"Tugas 2",p:"Rogers, Lazar"},
+ {m:5,t:"Dari data menjadi persona dan kebutuhan",i:"Affinity diagram, persona, empathy map, user journey map, hierarchical task analysis, dan kebutuhan pengguna.",k:"Menyusun affinity diagram dan konsultasi data wawancara.",p:"Rogers, Lazar"},
+ {m:6,t:"Struktur informasi dan alur penggunaan",i:"Desain konseptual, arsitektur informasi, card sorting, user flow, dan pola navigasi.",k:"Card sorting singkat.",d:"Tugas 2",b:"Tugas 3",p:"Rogers, Tidwell"},
+ {m:7,t:"Wireframe dan heuristic evaluation",i:"Sketsa, wireframe, paper prototype, severity rating 0–4, prioritas perbaikan, dan kisi-kisi UTS.",k:"Menilai wireframe teman dengan heuristik Nielsen.",d:"Tugas 3",b:"Tugas Kelompok Bagian B",p:"Rogers, Nielsen, Tidwell"},
+ {m:"UTS",t:"Ujian Tengah Semester",i:"Studi kasus tentang prinsip HCI (minggu 1–3), kebutuhan pengguna (minggu 4–5), dan evaluasi heuristik (minggu 7).",k:"Ujian tertulis individu, 150 menit."},
+ {m:8,t:"Desain visual",i:"Hierarki visual, grid, ruang kosong, tipografi, warna, design system, dan dasar Figma.",k:"Menyusun style guide sederhana dan konsultasi rancangan kelompok.",p:"Tidwell, Shneiderman"},
+ {m:9,t:"Prototipe interaktif yang aksesibel",i:"Pola formulir dan pesan kesalahan, keadaan antarmuka, microinteraction, kontras, target sentuh, dan navigasi keyboard.",k:"Memeriksa kontras dan target sentuh pada prototipe.",d:"Tugas Kelompok Bagian B",b:"Proyek Kelompok",p:"Tidwell, WCAG 2.2"},
+ {m:10,t:"Membangun antarmuka web",i:"HTML semantik, Flexbox dan Grid, validasi formulir dengan JavaScript, dan Chrome DevTools.",k:"Membangun satu halaman responsif.",d:"Proposal Proyek Kelompok",b:"Proyek Individu",p:"MDN, WCAG 2.2"},
+ {m:11,t:"Usability testing",i:"Partisipan dan skenario tugas, think-aloud, metrik, kuesioner SUS versi Indonesia, dan persetujuan partisipan.",k:"Simulasi sesi uji sebagai fasilitator, partisipan, dan pencatat.",d:"Progres 1 Proyek Kelompok: implementasi awal dan rencana uji",p:"Rogers, Lazar, Sharfina"},
+ {m:12,t:"Memutuskan perbaikan dari data",i:"Keberhasilan tugas, skor SUS, temuan kualitatif, matriks dampak dan usaha, serta perbandingan sebelum dan sesudah.",k:"Menghitung skor SUS dari data contoh.",d:"Progres 2 Proyek Kelompok: data hasil uji",p:"Lazar, Sharfina, Rogers"},
+ {m:13,t:"Etika desain dan antarmuka baru",i:"Privasi, dark pattern, sistem berbasis AI, antarmuka suara dan multimodal, serta menyusun laporan.",k:"Diskusi kasus dan konsultasi laporan akhir kelompok.",d:"Proyek Individu",p:"Rogers, Shneiderman"},
+ {m:14,t:"Presentasi dan demo proyek",i:"Hasil implementasi, data evaluasi, dan alasan perbaikan.",k:"Presentasi 15 menit per kelompok, termasuk demo, lalu tanya jawab.",d:"Presentasi Proyek Kelompok",p:"Rogers, Lazar"},
+ {m:"UAS",t:"Revisi akhir proyek kelompok",i:"Perbaiki laporan dan antarmuka berdasarkan masukan saat presentasi.",k:"",d:"Revisi laporan dan antarmuka Proyek Kelompok",p:"Rogers, Lazar, WCAG 2.2"}
+];
+
+// Tugas: [bobot %, judul, uraian, luaran, tenggat]
+const individu = [
+ [5,"Tugas 1: Pengamatan masalah usability","Temukan minimal 3 masalah pada antarmuka sehari-hari, jelaskan penyebabnya dengan faktor manusia, dan usulkan perbaikannya.","Laporan PDF, maksimal 3 halaman.","Minggu 2"],
+ [5,"Tugas 2: Analisis kebutuhan pengguna","Wawancarai minimal 3 calon pengguna, lalu susun persona, journey map, analisis tugas, dan minimal 5 kebutuhan.","Laporan PDF, maksimal 6 halaman, dengan lampiran wawancara.","Minggu 6"],
+ [5,"Tugas 3: User flow dan wireframe","Rancang sitemap, user flow untuk satu tugas utama beserta jalur kesalahannya, dan wireframe minimal 5 layar.","Berkas Figma atau pindaian sketsa, dengan penjelasan maksimal 3 halaman.","Minggu 7"],
+ [20,"Proyek Individu: Implementasi dan evaluasi","Bangun minimal 3 halaman web dari wireframe Anda, uji kepada minimal 3 partisipan, lalu perbaiki minimal 2 masalah utama.","Kode sumber, tautan atau berkas antarmuka, dan laporan maksimal 8 halaman.","Minggu 13"]
+];
+const kelompok = [
+ [10,"Tugas Kelompok: Audit dan rancangan ulang","Bagian A mengaudit minimal 5 layar dan mencatat minimal 8 temuan. Bagian B merancang ulang dua alur menjadi prototipe Figma minimal 6 layar.","Laporan audit maksimal 6 halaman, lalu tautan prototipe dan penjelasan maksimal 4 halaman.","Bagian A minggu 4, Bagian B minggu 9"],
+ [30,"Proyek Kelompok: Produk digital","Bangun prototipe Bagian B menjadi antarmuka web, evaluasi dengan heuristic evaluation dan minimal 5 partisipan, perbaiki, lalu presentasikan.","Proposal, kode sumber, tautan atau berkas antarmuka, laporan maksimal 15 halaman, dan salindia.","Proposal minggu 10, presentasi minggu 14, revisi akhir minggu UAS"]
+];
+const ujian = [[25,"UTS: Ujian tertulis berbasis studi kasus","Tiga soal: penerapan prinsip HCI (20% nilai UTS), analisis kebutuhan pengguna (40%), serta evaluasi dan prioritas perbaikan (40%).","Lembar jawaban, dikerjakan sendiri di kelas selama 150 menit.","Setelah minggu 7, kisi-kisi dijelaskan pada minggu 7"]];
+
+// Capaian: [bobot %, kode, capaian, sumber nilai]
+const capaian = [
+ [15,"CPMK038","Menerapkan konsep dan prinsip dasar HCI dalam merancang antarmuka.","Tugas 1 5%, Tugas Kelompok 5%, UTS 5%"],
+ [15,"CPMK041","Menganalisis kebutuhan dan karakteristik pengguna.","Tugas 2 5%, UTS 10%"],
+ [10,"CPMK039","Merancang interaksi dan alur penggunaan sistem.","Tugas 3 5%, Tugas Kelompok 5%"],
+ [60,"CPMK040","Membangun dan mengevaluasi antarmuka, memakai data usability untuk memutuskan perbaikan, dan mengomunikasikan hasilnya.","UTS 10%, Proyek Individu 20%, Proyek Kelompok 30%"]
+];
+
+// Pustaka: [judul, keterangan, tautan]
+const utama = [
+ ["Interaction Design: Beyond Human-Computer Interaction","Rogers, Sharp, & Preece. Edisi 6, Wiley, 2023."],
+ ["Designing the User Interface","Shneiderman, Plaisant, Cohen, Jacobs, Elmqvist, & Diakopoulos. Edisi 6, Pearson, 2016."],
+ ["The Design of Everyday Things","Norman. Edisi revisi, Basic Books, 2013."],
+ ["Research Methods in Human-Computer Interaction","Lazar, Feng, & Hochheiser. Edisi 2, Morgan Kaufmann, 2017."]
+];
+const pendukung = [
+ ["Designing Interfaces","Tidwell, Brewer, & Valencia. Edisi 3, O’Reilly, 2020."],
+ ["10 Usability Heuristics for User Interface Design","Nielsen. Nielsen Norman Group, 1994.","https://www.nngroup.com/articles/ten-usability-heuristics/"],
+ ["Web Content Accessibility Guidelines (WCAG) 2.2","W3C, 2023.","https://www.w3.org/TR/WCAG22/"],
+ ["An Indonesian Adaptation of the System Usability Scale","Sharfina & Santoso. ICACSIS, IEEE, 2016."],
+ ["MDN Web Docs","Mozilla. HTML, CSS, JavaScript, dan aksesibilitas.","https://developer.mozilla.org/"]
+];
+
+/* ===== TAMPILAN: tidak perlu diubah saat memperbarui isi ===== */
+const $ = id => document.getElementById(id);
+const put = (id, list, f) => $(id).innerHTML = list.map(f).join("");
+const urutan = jadwal.map(w => w.m);
+const x = m => (urutan.indexOf(m) + .5) / urutan.length * 100;
+
+$("map").innerHTML =
+  `<div class="row head" style="border:0"><span>Minggu</span><div class="wk">${urutan.map(m => +m ? `<span>${m}</span>` : `<b>${m}</b>`).join("")}</div></div>` +
+  Object.entries(peta).map(([g, rows]) => `<h3 class="group">${g}</h3>` + rows.map(([n, a, z, due]) =>
+    `<div class="row"><span>${n}</span><div class="track" role="img" aria-label="Minggu ${a} sampai ${z}. Dikumpulkan: ${due.join(", ")}">
+      <i class="bar" style="left:${x(a)}%;width:${x(z) - x(a)}%"></i>${due.map(d => `<i class="dot" style="left:${x(d)}%"></i>`).join("")}</div></div>`).join("")).join("");
+
+put("weeks", jadwal, w => `<li id="minggu-${String(w.m).toLowerCase()}"${+w.m ? "" : ' class="exam"'}><span class="num">${w.m}</span>
+  <div><h3>${w.t}</h3><p>${w.i}</p>${w.k ? `<p class="c">Di kelas: ${w.k}</p>` : ""}${w.p ? `<p class="c">Baca: ${w.p}</p>` : ""}</div>
+  <div class="do">${w.s ? `<a class="go" href="${w.s}">Buka panduan sesi ${w.m}</a>` : ""}${w.d ? `<p class="d">Kumpulkan: ${w.d}</p>` : ""}${w.b ? `<p>Mulai: ${w.b}</p>` : ""}</div></li>`);
+
+const job = ([b, t, u, l, d]) => `<li><strong>${b}%</strong><div><h3>${t}</h3><p>${u}</p><p>Luaran: ${l}</p><p class="d">Tenggat: ${d}</p></div></li>`;
+put("solo", individu, job); put("team", kelompok, job);
+put("uts", ujian, j => job(j).replace("Tenggat:", "Waktu:"));
+
+put("goals", capaian, ([b, k, t, s]) => `<li><div><h3>${t}</h3><small>${k}</small></div><div><div class="g"><i style="width:${b / 60 * 75}%"></i>${b}%</div><small>${s}</small></div></li>`);
+put("grades", nilaiHuruf, ([h, r]) => `<li><b>${h}</b>${r}</li>`);
+$("pass").innerHTML = `Batas kelulusan untuk setiap CPMK adalah <strong>${batasLulus}</strong>.`;
+
+const book = ([t, k, u]) => `<li><cite>${u ? `<a href="${u}">${t}</a>` : t}</cite><br>${k}</li>`;
+put("main", utama, book); put("more", pendukung, book);
+$("draft").textContent = catatanDraf;
+
+const f = $("frame"), say = $("say");
+let fixed = false;
+$("pull").onclick = () => {
+  f.classList.remove("open", "stuck"); void f.offsetWidth; f.classList.add("stuck");
+  say.textContent = fixed ? "Tidak ada yang bisa digenggam. Pelat datar membuat orang mendorong tanpa perlu berpikir."
+    : "Tidak terbuka. Bukan salah Anda: gagangnya mengajak menarik, padahal pintunya harus didorong. Signifier seperti ini dibahas pada minggu 3.";
+  $("fix").hidden = fixed;
+};
+$("push").onclick = () => {
+  f.classList.remove("stuck"); f.classList.add("open");
+  say.textContent = fixed ? "Terbuka, dan kali ini tanpa tulisan. Mencari masalah, memperbaiki, lalu menguji lagi: itulah isi satu semester ini."
+    : "Terbuka, karena Anda membaca tulisannya. Pintu yang baik tidak butuh petunjuk. Bagaimana memperbaikinya?";
+  $("fix").hidden = fixed;
+};
+$("fix").onclick = () => {
+  fixed = true; f.classList.remove("open", "stuck"); f.classList.add("fixed");
+  $("fix").hidden = true; $("push").focus();
+  say.textContent = "Gagangnya diganti pelat datar dan tulisannya dilepas. Coba lagi.";
+};
+}
+</script>
+</body>
+</html>
